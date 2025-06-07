@@ -1,0 +1,39 @@
+---
+import Layout from "@/layouts/layout.astro";
+---
+
+<Layout title="404">
+  <main class="default-layout">
+    <div class="error__container">
+      <div class="error__message-404">
+        <div class="badge badge--invert">404</div>
+        <p>Page not found</p>
+      </div>
+      <div class="error__message">
+        <p class="error__message-sorry">Sorry, we couldn't find the page you were looking for.</p>
+      </div>
+      <a class="go-back" href="/">Go back to the homepage</a>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  main {
+    @apply items-center justify-center;
+  }
+  .error__container {
+    @apply flex flex-col items-center text-[--foreground] space-y-8;
+  }
+  .error__message {
+    @apply flex flex-col items-center;
+  }
+  .error__message-404 {
+    @apply flex items-center gap-4;
+  }
+  .error__message-sorry {
+    @apply mt-4;
+  }
+  .go-back {
+    @apply text-[--accent] hover:underline hover:bg-background-accent px-4 py-2 font-semibold;
+  }
+</style>

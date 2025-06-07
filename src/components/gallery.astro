@@ -1,0 +1,70 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props {
+  items: CollectionEntry<"gallery">[];
+}
+import WordJuggler from "@/components/word-juggler.astro";
+
+const { items } = Astro.props;
+
+items.sort((a,b) => Date.parse(b.data.tags[0]) - Date.parse(a.data.tags[0]));
+
+---
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+  {
+    items.map(({ data }) => (
+      <article class="flex flex-col bg-card text-card-foreground border border-foreground p-2">
+        {data.kind === "soundcloud" ? (
+          <iframe
+            width="100%"
+            class="aspect-video"
+            scrolling="no"
+            frameborder="no"
+            allow="autoplay"
+            src={data.iframeUrl}
+            style="color: #cccccc; text-decoration: none;"
+          />
+        ) : data.kind === "youtube" ? (
+          <iframe
+            width="100%"
+            class="aspect-video"
+            src={data.iframeUrl}
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          />
+        ) : ["image", "press"].includes(data.kind) ? (
+          <img
+            src={data.image}
+            alt={data.title}
+            width="100%"
+            alt="Image"
+            class="object-cover aspect-video"
+          />
+        ) : null}
+
+        <div class="flex flex-col h-full justify-between gap-3">
+          <div class="flex flex-col gap-4  my-4">
+            <WordJuggler>
+              <h3 class="text-lg font-cindie">{data.title}</h3>     
+            </WordJuggler>
+     
+            <div class="flex flex-wrap gap-2">
+              {data.tags.map((tag) => (
+                <span class="badge">{tag}</span>
+              ))}
+            </div>
+            <WordJuggler>
+              <p class="text-sm text-muted-foreground">{data.description}</p>
+            </WordJuggler>
+          </div>
+          <a class="justify-self-end self-end badge" href={data.link} target="_blank">
+            Dive Deeper
+          </a>
+          
+        </div>
+      </article>
+    ))
+  }
+</div>

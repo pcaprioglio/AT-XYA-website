@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import ThemeToggle from "@/components/theme-toggle.astro";
+import logoImage from "../images/logo.png";
+---
+
+<nav transition:name="navigation" transition:persist transition:animate="none">
+  <div class="inner-nav">
+    <a href="/">
+      <Image
+        src={logoImage}
+        alt="at-xya logo"
+        class="logo"
+        width={192}
+        height={62}
+        loading="eager"
+      />
+    </a>
+    <ul class="inner-nav__right" style='filter: url("#wavy-fx");'>
+      <li>
+        <a class="link color-animation" href="/releases">Releases</a>
+      </li>
+      <li>
+        <a class="link color-animation" href="/gallery">Featurings</a>
+      </li>
+      <li>
+        <a class="link color-animation" href="/about">About</a>
+      </li>
+      <li>
+        <ThemeToggle />
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<style is:global>
+  nav {
+    @apply sticky w-screen top-0 backdrop-blur-md bg-background/60 px-4 z-10;
+
+    .inner-nav {
+      @apply container flex justify-between mx-auto items-center py-4;
+
+      .logo {
+        @apply w-[96px] h-[31px] invert dark:invert-0;
+      }
+
+      &__right {
+        @apply flex gap-2;
+      }
+
+      a.link {
+        @apply hover:bg-background-accent px-2 py-1 text-sm md:text-base;
+      }
+    }
+    
+  }
+</style>

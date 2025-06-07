@@ -1,0 +1,30 @@
+<svg viewBox="0 0 180 100" width="100%">
+  <filter width="100%" height="100%" x="0%" y="0%" id="noise"
+    ><feTurbulence
+      type="turbulence"
+      baseFrequency="0.047184"
+      id="turbulence-overlay"
+      numOctaves="4"
+      result="turbulence"
+      seed="2"
+    >
+      <animate
+        id="noiseAnimate"
+        attributeName="baseFrequency"
+        values="0;.1;0,0"
+        from="0"
+        to="100"
+        dur="90s"
+        repeatCount="indefinite"></animate>
+    </feTurbulence>
+    <feDisplacementMap
+      in="SourceGraphic"
+      in2="turbulence-overlay"
+      scale="2"
+      xChannelSelector="R"
+      yChannelSelector="R"></feDisplacementMap>
+  </filter>
+  <foreignObject width="100%" height="100%">
+    <slot style='filter: url("#noise");' />
+  </foreignObject>
+</svg>

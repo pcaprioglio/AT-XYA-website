@@ -1,0 +1,25 @@
+<svg class="h-0" transition:persist>
+  <filter id="wavy-fx">
+    <feTurbulence
+      id="turbulence-wavy"
+      type="turbulence"
+      numOctaves="1"
+      result="turbulence"
+      seed="53"
+      baseFrequency="0.3 10"></feTurbulence>
+    <feDisplacementMap id="turbulence-map" in="SourceGraphic" in2="turbulence"></feDisplacementMap>
+    <animate
+      xlink:href="#turbulence-map"
+      attributeName="scale"
+      dur="40s"
+      keyTimes="0; 0.15; 0.27; 0.33; 1"
+      values="0 ; 0.3; 100; 0.3; 0"
+      repeatCount="indefinite"></animate>
+  </filter>
+</svg>
+
+<style is:global>
+  .filter-wavy {
+    filter: url(#wavy-fx);
+  }
+</style>

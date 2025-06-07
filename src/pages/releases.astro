@@ -1,0 +1,17 @@
+---
+import Layout from "@/layouts/layout.astro";
+import { getCollection } from "astro:content";
+import Release from "@/components/release.astro";
+import "@/styles/fonts.css";
+
+const releases = await getCollection("releases");
+releases.sort(
+  (a, b) => new Date(b.data.releaseDate).getTime() - new Date(a.data.releaseDate).getTime()
+);
+---
+
+<Layout title="Releases">
+  <main class="default-layout">
+    {releases.map((release, index) => <Release release={release} index={index} />)}
+  </main>
+</Layout>

@@ -1,0 +1,12 @@
+---
+import Layout from "../layouts/layout.astro";
+import { getCollection } from "astro:content";
+import GalleryComponent from "@/components/gallery.astro";
+const items = await getCollection("gallery");
+---
+
+<Layout title="Gallery" withFooter={false}>
+  <main class="default-layout">
+    <GalleryComponent items={items} />
+  </main>
+</Layout>

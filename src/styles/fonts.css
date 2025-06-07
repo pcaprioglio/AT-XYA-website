@@ -1,0 +1,44 @@
+@font-face {
+  font-display: block;
+  font-family: "Big Shoulders Display";
+  font-style: normal;
+  font-weight: 400;
+  src: url("./assets/fonts/big-shoulders-display-v21-latin-regular.woff2") format("woff2");
+}
+/* big-shoulders-display-900 - latin */
+@font-face {
+  font-display: block;
+  font-family: "Big Shoulders Display";
+  font-style: normal;
+  font-weight: 900;
+  src: url("./assets/fonts/big-shoulders-display-v21-latin-900.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cantique-Normal";
+  src: local("Cantique-Normal"), url("./assets/fonts/Cantique-Normal.woff2");
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "RMMono-Light";
+  src: local("RMMono-Light"), url("./assets/fonts/RMMono-Light.woff2");
+}
+
+@font-face {
+  font-family: "RMMono-Regular";
+  src: local("RMMono-Regular"), url("./assets/fonts/RMMono-Regular.woff2");
+}
+
+@font-face {
+  font-family: "CindieMono-D";
+  src: local("CindieMono-D"), url("./assets/fonts/CindieMono-D.otf");
+}
+
+@font-face {
+  font-family: "JetBrainsMono-Regular";
+  src: local("JetBrainsMono-Regular"), url("./assets/fonts/JetBrainsMono-Regular.woff2");
+}
+
+
+
+

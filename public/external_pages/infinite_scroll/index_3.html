@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Infinite Video Grid</title>
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      overflow-x: hidden;
+      font-family: sans-serif;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+    }
+
+    video {
+      width: calc(100vw / 4 - 20px);
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    #loading {
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="container"></div>
+  <div id="loading">Loading videos...</div>
+
+  <script>
+    const videoFolder = 'videos/';
+    let videoList = [];
+
+    const container = document.getElementById('container');
+    const loading = document.getElementById('loading');
+
+    function getRandomVideos(count = 4) {
+      const shuffled = [...videoList].sort(() => 0.5 - Math.random());
+      return shuffled.slice(0, count);
+    }
+
+    function createVideoElement(src) {
+      const video = document.createElement('video');
+      video.src = videoFolder + src;
+      video.autoplay = true;
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      return video;
+    }
+
+    function createRow() {
+      const row = document.createElement('div');
+      row.className = 'row';
+      const videos = getRandomVideos(4);
+      videos.forEach(v => {
+        const videoEl = createVideoElement(v);
+        row.appendChild(videoEl);
+      });
+      container.appendChild(row);
+    }
+
+    function loadInitialRows() {
+      for (let i = 0; i < 5; i++) {
+        createRow();
+      }
+    }
+
+    function setupInfiniteScroll() {
+      window.addEventListener('scroll', () => {
+        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 200) {
+          createRow();
+        }
+      });
+    }
+
+    // Fetch video list from local JSON file
+    fetch('videolist.json')
+      .then(res => res.json())
+      .then(data => {
+        videoList = data;
+        if (videoList.length === 0) {
+          loading.innerText = "No videos found.";
+        } else {
+          loading.remove();
+          loadInitialRows();
+          setupInfiniteScroll();
+        }
+      })
+      .catch(err => {
+        console.error("Error fetching video list:", err);
+        loading.innerText = "Error loading videos.";
+      });
+  </script>
+</body>
+</html>

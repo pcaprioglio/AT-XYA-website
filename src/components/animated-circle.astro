@@ -1,0 +1,130 @@
+---
+import Antystar from "../components/antystar.astro";
+---
+
+<div class="relative p-12 lg:p-16 xl:p-20 flex justify-center w-full">
+  <Antystar />
+  <animated-circle class="video-wrapper">
+    <video class="inner-video" autoplay muted loop playsinline>
+      <source src="/video_web_antystar-hb.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </animated-circle>
+</div>
+
+<script>
+  customElements.define(
+    "animated-circle",
+    class extends HTMLElement {
+      numberOfScatters: number = 0;
+      isScattering: boolean = false;
+      declare videoElement: HTMLVideoElement;
+      declare timeout: number | NodeJS.Timeout;
+
+      constructor() {
+        super();
+        this.onMouseEnter = this.onMouseEnter.bind(this);
+        this.onMouseLeave = this.onMouseLeave.bind(this);
+        this.onTouchEnter = this.onTouchEnter.bind(this);
+        this.onTouchEnd = this.onTouchEnd.bind(this);
+
+        this.registerEvents();
+      }
+
+      connectedCallback() {
+        this.videoElement = this.querySelector("video") as HTMLVideoElement;
+      }
+
+      registerEvents() {
+        if (this.isMobile()) {
+          this.registerMobileEvents();
+        } else {
+          this.registerDesktopEvents();
+        }
+      }
+
+      isMobile() {
+        return window.innerWidth < 768;
+      }
+
+      onMouseEnter() {
+        this.scatterTheme();
+        this.isScattering = true;
+      }
+
+      onMouseLeave() {
+        this.stopScattering();
+        this.isScattering = false;
+      }
+
+      onTouchEnter() {
+        if (this.videoElement?.paused) {
+          this.videoElement.play();
+        }
+
+        if (this.isScattering) {
+          this.stopScattering();
+        } else {
+          this.scatterTheme();
+        }
+        this.isScattering = !this.isScattering;
+      }
+
+      onTouchEnd() {
+        this.stopScattering();
+        this.isScattering = false;
+      }
+
+      registerDesktopEvents() {
+        this.addEventListener("mouseenter", this.onMouseEnter);
+        this.addEventListener("mouseleave", this.onMouseLeave);
+      }
+
+      registerMobileEvents() {
+        this.addEventListener("touchstart", this.onTouchEnter);
+        this.addEventListener("touchend", this.onTouchEnd);
+      }
+
+      scatterTheme() {
+        this.timeout = setInterval(() => {
+          window.dispatchEvent(new CustomEvent("toggle-theme"));
+          this.numberOfScatters++;
+        }, 50);
+      }
+
+      stopScattering() {
+        if (this.numberOfScatters % 2 === 1) {
+          window.dispatchEvent(new CustomEvent("toggle-theme"));
+        }
+
+        clearInterval(this.timeout);
+        this.numberOfScatters = 0;
+      }
+
+      disconnectedCallback() {
+        if (this.isScattering) {
+          this.stopScattering();
+        }
+        this.removeEventListener("mouseenter", this.onMouseEnter);
+        this.removeEventListener("mouseleave", this.onMouseLeave);
+        this.removeEventListener("click", this.onTouchEnter);
+        this.removeEventListener("click", this.onTouchEnd);
+      }
+    }
+  );
+</script>
+
+<style is:global>
+  .video-wrapper {
+    @apply w-full h-full z-10;
+    @apply transition-[opacity,shadow] aspect-square items-center overflow-hidden rounded-full;
+    transform: translateZ(0);
+    animation:
+      opacity-load 4s ease-in-out,
+      shadow-rotate 60s linear infinite;
+  }
+
+  .inner-video {
+    @apply rounded-full w-full h-full min-w-full;
+  }
+</style>
