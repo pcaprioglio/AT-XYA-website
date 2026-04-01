@@ -1,0 +1,86 @@
+---
+import Layout from "@/layouts/layout.astro";
+---
+
+<Layout title="Selected Works 2020-2023">
+  <main class="default-layout selected-works-page">
+    <article class="selected-works-page__content">
+      <div class="selected-works-page__image-frame">
+        <img
+          src="https://f4.bcbits.com/img/0031852578_36.jpg"
+          alt="Selected Works 2020-2023 cover"
+          class="selected-works-page__image"
+        />
+      </div>
+
+      <div class="selected-works-page__body">
+        <header class="selected-works-page__header">
+          <span class="badge">Fanzine</span>
+          <h1>Selected Works 2020-2023</h1>
+          <p>AT-XYA fanzine including a collection of artworks from 2020 to 2023.</p>
+        </header>
+
+        <div class="selected-works-page__copy">
+          <p>
+            This project collects visual work from the AT-XYA world into a dedicated print object.
+            It sits as a project page inside the site, while the full merch listing remains on
+            Bandcamp.
+          </p>
+        </div>
+
+        <div class="selected-works-page__actions">
+          <a
+            class="badge"
+            href="https://at-xya.bandcamp.com/merch/at-xya-selected-works-2020-2023"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View on Bandcamp
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  .selected-works-page {
+    @apply flex justify-center;
+  }
+
+  .selected-works-page__content {
+    @apply grid w-full items-start gap-10 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)] lg:gap-16;
+  }
+
+  .selected-works-page__image-frame {
+    @apply border border-foreground bg-background-accent p-3;
+  }
+
+  .selected-works-page__image {
+    @apply block w-full h-auto;
+  }
+
+  .selected-works-page__body {
+    @apply flex flex-col gap-8;
+  }
+
+  .selected-works-page__header {
+    @apply flex flex-col gap-4;
+
+    h1 {
+      @apply text-3xl lg:text-5xl font-cindie;
+    }
+
+    p {
+      @apply text-base lg:text-lg text-foreground/80;
+    }
+  }
+
+  .selected-works-page__copy {
+    @apply grid gap-4 text-sm leading-7 lg:text-base;
+  }
+
+  .selected-works-page__actions {
+    @apply flex flex-wrap gap-4;
+  }
+</style>

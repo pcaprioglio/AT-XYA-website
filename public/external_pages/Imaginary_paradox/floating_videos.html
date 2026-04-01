@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Imaginary Paradox · Floating Videos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    @font-face {
+      font-family: "SyncroMono";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/syncrotrial-mono.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Ade";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Ade-Display.otf");
+      font-display: fallback;
+    }
+
+    :root {
+      --bg: #000000;
+      --fg: rgb(186, 255, 184);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      min-height: 100vh;
+      background: var(--bg);
+      font-family: SyncroMono, system-ui, sans-serif;
+    }
+
+    .hero-image {
+      position: fixed;
+      top: 40px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      display: block;
+    }
+
+    /* Full-screen, fixed video layer (always visible) */
+    #video-layer {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* FREE-FLOATING videos inside the full-width layer */
+    .video-floater {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border: 10px solid #000000;
+      text-align: center;
+      width: 22vw;
+      max-width: 260px;
+      min-height: 200px;
+      cursor: grab;
+      user-select: none;
+      transition: box-shadow 0.15s ease-out;
+      will-change: transform;
+      pointer-events: auto;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    .video-floater.dragging {
+      cursor: grabbing;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+    }
+
+    .video-floater video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .back-link {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 5;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .back-right {
+      left: auto;
+      right: 18px;
+    }
+
+    .back-link img {
+      display: block;
+      height: 42px;
+      width: auto;
+    }
+
+    @media only screen and (max-width: 600px) {
+      body {
+        overflow: auto;
+      }
+
+      #video-layer {
+        position: static;
+        width: 100%;
+        height: auto;
+        pointer-events: auto;
+      }
+
+      .video-floater {
+        position: relative;
+        width: 90vw;
+        max-width: none;
+        min-height: 160px;
+        margin: 18px auto;
+        transform: none !important;
+        touch-action: pan-y;
+      }
+
+      .video-floater video {
+        touch-action: pan-y;
+      }
+
+      .back-link {
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .back-right {
+        display: none;
+      }
+
+      .back-link img {
+        height: 34px;
+      }
+
+      .back-link:hover,
+      .back-link:focus-visible {
+        transform: translate(-50%, -2px);
+      }
+
+      .hero-image {
+        top: 28px;
+        display: none;
+      }
+
+      .hero-image img {
+        max-width: 500vw;
+      }
+
+      .button-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 120px;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+        z-index: 4;
+        pointer-events: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hero-image">
+    <img src="/_local_assets/external_pages/Imaginary_paradox/assets/Asset 8@4x.png" alt="">
+  </div>
+  <div class="button-bar" aria-hidden="true"></div>
+  <a class="back-link" href="index2.html" aria-label="Back">
+    <img src="/_local_assets/external_pages/Imaginary_paradox/assets/back_button@4x.png" alt="Back">
+  </a>
+  <a class="back-link back-right" href="index2.html" aria-label="Back">
+    <img src="/_local_assets/external_pages/Imaginary_paradox/assets/back_button@4x.png" alt="Back">
+  </a>
+
+  <div id="video-layer">
+    <div class="video-floater" data-depth="0.6">
+      <video autoplay muted loop playsinline>
+        <source src="/_local_assets/external_pages/Imaginary_paradox/assets/videos/2025_AD_00007.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="video-floater" data-depth="1.0">
+      <video autoplay muted loop playsinline>
+        <source src="/_local_assets/external_pages/Imaginary_paradox/assets/videos/AD_00002.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="video-floater" data-depth="1.4">
+      <video autoplay muted loop playsinline>
+        <source src="/_local_assets/external_pages/Imaginary_paradox/assets/videos/AD_00003.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="video-floater" data-depth="1.2">
+      <video autoplay muted loop playsinline>
+        <source src="/_local_assets/external_pages/Imaginary_paradox/assets/videos/2024_AD_00004 2.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="video-floater" data-depth="1.6">
+      <video autoplay muted loop playsinline>
+        <source src="/_local_assets/external_pages/Imaginary_paradox/assets/videos/AD_00001.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="video-floater" data-depth="0.2">
+      <video autoplay muted loop playsinline>
+        <source src="/_local_assets/external_pages/Imaginary_paradox/assets/videos/2025_AD_00012.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const floaters = Array.from(document.querySelectorAll(".video-floater"));
+      if (!floaters.length) return;
+
+      function setupMobileStack() {
+        floaters.forEach((el) => {
+          el.style.position = "relative";
+          el.style.transform = "none";
+          el.style.zIndex = "auto";
+        });
+      }
+
+      if (window.innerWidth <= 600) {
+        setupMobileStack();
+        return;
+      }
+
+      function viewport() {
+        return {
+          w: window.innerWidth || document.documentElement.clientWidth,
+          h: window.innerHeight || document.documentElement.clientHeight
+        };
+      }
+
+      // Track mouse for wobble (desktop)
+      let mouseX = 0.5; // normalized [0,1]
+      let mouseY = 0.5;
+      document.addEventListener("mousemove", (e) => {
+        const { w, h } = viewport();
+        mouseX = e.clientX / w;
+        mouseY = e.clientY / h;
+      });
+
+      const state = floaters.map((el) => ({
+        el,
+        depth: parseFloat(el.dataset.depth || "1"), // for wobble intensity
+        baseX: 0,
+        baseY: 0,
+        currentX: 0,  // physics position
+        currentY: 0,
+        targetX: 0,
+        targetY: 0,
+        dragging: false,
+        dragOffsetX: 0,
+        dragOffsetY: 0,
+        width: 220,
+        height: 300,
+        vx: 0,              // velocity X for inertia
+        vy: 0,              // velocity Y for inertia
+        lastInputX: 0,      // last pointer X (mouse or touch)
+        lastInputY: 0,      // last pointer Y
+        wobbleX: 0,         // smoothed wobble offset X
+        wobbleY: 0          // smoothed wobble offset Y
+      }));
+
+      let zCounter = 100; // global stacking order
+
+      function updateSizes() {
+        state.forEach((s) => {
+          const rect = s.el.getBoundingClientRect();
+          if (rect.width > 0) s.width = rect.width;
+          if (rect.height > 0) s.height = rect.height;
+        });
+      }
+
+      // Random scatter for any number of videos
+      function scatterInitial() {
+        const { w, h } = viewport();
+        updateSizes();
+
+        state.forEach((s) => {
+          let x = Math.random() * (w - s.width);
+          let y = Math.random() * (h - s.height);
+
+          s.baseX = x;
+          s.baseY = y;
+          s.currentX = x;
+          s.currentY = y;
+          s.targetX = x;
+          s.targetY = y;
+
+          s.el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+          s.el.style.zIndex = (++zCounter).toString();
+        });
+      }
+
+      scatterInitial();
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      // Desktop vs mobile bounds (90% off-screen allowed on mobile)
+      function getBounds(s) {
+        const { w, h } = viewport();
+
+        let minX, maxX;
+        if (window.innerWidth <= 600) {
+          // MOBILE: allow 90% of width off-screen
+          minX = -s.width * 0.9;
+          maxX = w - s.width * 0.1;
+        } else {
+          minX = -s.width * 0.9;
+          maxX = w - s.width * 0.1;
+        }
+
+        const minY = 0;
+        const maxY = h - s.height;
+
+        return { minX, maxX, minY, maxY };
+      }
+
+      function animate() {
+        const { w } = viewport();
+        const isMobile = w <= 600;
+
+        state.forEach((s) => {
+          const { minX, maxX, minY, maxY } = getBounds(s);
+
+          if (s.dragging) {
+            // while dragging: follow your finger / mouse smoothly
+            const t = isMobile ? 0.5 : 0.35;
+            s.currentX = lerp(s.currentX, s.targetX, t);
+            s.currentY = lerp(s.currentY, s.targetY, t);
+
+            // clamp in case target is outside bounds
+            s.currentX = Math.max(minX, Math.min(s.currentX, maxX));
+            s.currentY = Math.max(minY, Math.min(s.currentY, maxY));
+          } else {
+            // INERTIA: when not dragging, keep moving with velocity
+            s.currentX += s.vx;
+            s.currentY += s.vy;
+
+            // friction: slightly stronger on mobile so it settles faster
+            const friction = isMobile ? 0.90 : 0.93;
+            s.vx *= friction;
+            s.vy *= friction;
+
+            // small threshold to stop completely
+            if (Math.abs(s.vx) < 0.02) s.vx = 0;
+            if (Math.abs(s.vy) < 0.02) s.vy = 0;
+
+            // bounds + soft bounce
+            if (s.currentX < minX) {
+              s.currentX = minX;
+              if (s.vx < 0) s.vx *= -0.2;
+            } else if (s.currentX > maxX) {
+              s.currentX = maxX;
+              if (s.vx > 0) s.vx *= -0.2;
+            }
+
+            if (s.currentY < minY) {
+              s.currentY = minY;
+              if (s.vy < 0) s.vy *= -0.2;
+            } else if (s.currentY > maxY) {
+              s.currentY = maxY;
+              if (s.vy > 0) s.vy *= -0.2;
+            }
+
+            // keep target in sync so next drag starts from current position
+            s.targetX = s.currentX;
+            s.targetY = s.currentY;
+          }
+
+          // Wobble effect (desktop, subtle & smoothed)
+          let targetWobbleX = 0;
+          let targetWobbleY = 0;
+
+          if (!isMobile && !s.dragging) {
+            const depth = s.depth || 1;
+            const mouseOffsetX = (mouseX - 0.5); // [-0.5, 0.5]
+            const mouseOffsetY = (mouseY - 0.5);
+
+            // lower amplitudes → more subtle
+            const ampX = 15 * depth;
+            const ampY = 10 * depth;
+
+            targetWobbleX = mouseOffsetX * ampX;
+            targetWobbleY = mouseOffsetY * ampY;
+          }
+
+          // smooth the wobble itself over time
+          const wobbleT = 0.08; // smaller = smoother, slower reaction
+          s.wobbleX = lerp(s.wobbleX, targetWobbleX, wobbleT);
+          s.wobbleY = lerp(s.wobbleY, targetWobbleY, wobbleT);
+
+          const renderX = s.currentX + s.wobbleX;
+          const renderY = s.currentY + s.wobbleY;
+
+          s.el.style.transform =
+            `translate3d(${renderX.toFixed(1)}px, ${renderY.toFixed(1)}px, 0)`;
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+
+      function beginDrag(s, clientX, clientY) {
+        s.dragging = true;
+        s.el.classList.add("dragging");
+
+        const rect = s.el.getBoundingClientRect();
+        s.dragOffsetX = clientX - rect.left;
+        s.dragOffsetY = clientY - rect.top;
+
+        s.lastInputX = clientX;
+        s.lastInputY = clientY;
+
+        // reset velocity at start of drag
+        s.vx = 0;
+        s.vy = 0;
+
+        // bring this video to the front
+        s.el.style.zIndex = (++zCounter).toString();
+      }
+
+      function moveDrag(s, clientX, clientY) {
+        const { minX, maxX, minY, maxY } = getBounds(s);
+
+        let newX = clientX - s.dragOffsetX;
+        let newY = clientY - s.dragOffsetY;
+
+        // clamp target
+        newX = Math.max(minX, Math.min(newX, maxX));
+        newY = Math.max(minY, Math.min(newY, maxY));
+
+        // velocity based on pointer movement between events
+        const dx = clientX - s.lastInputX;
+        const dy = clientY - s.lastInputY;
+        s.vx = dx;
+        s.vy = dy;
+
+        s.lastInputX = clientX;
+        s.lastInputY = clientY;
+
+        s.targetX = newX;
+        s.targetY = newY;
+      }
+
+      function endDrag(s) {
+        s.dragging = false;
+        s.el.classList.remove("dragging");
+        // do not zero vx/vy → inertia will take over in animate()
+      }
+
+      // Mouse dragging
+      state.forEach((s) => {
+        s.el.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          beginDrag(s, e.clientX, e.clientY);
+        });
+      });
+
+      document.addEventListener("mousemove", (e) => {
+        state.forEach((s) => {
+          if (!s.dragging) return;
+          moveDrag(s, e.clientX, e.clientY);
+        });
+      });
+
+      document.addEventListener("mouseup", () => {
+        state.forEach((s) => {
+          if (!s.dragging) return;
+          endDrag(s);
+        });
+      });
+
+      // Touch dragging
+      state.forEach((s) => {
+        s.el.addEventListener("touchstart", (e) => {
+          const t = e.touches[0];
+          if (!t) return;
+          e.preventDefault();
+          beginDrag(s, t.clientX, t.clientY);
+        }, { passive: false });
+      });
+
+      document.addEventListener("touchmove", (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+
+        let draggingAny = false;
+        state.forEach((s) => {
+          if (!s.dragging) return;
+          draggingAny = true;
+          moveDrag(s, t.clientX, t.clientY);
+        });
+
+        if (draggingAny) e.preventDefault();
+      }, { passive: false });
+
+      document.addEventListener("touchend", () => {
+        state.forEach((s) => {
+          if (!s.dragging) return;
+          endDrag(s);
+        });
+      });
+
+      document.addEventListener("touchcancel", () => {
+        state.forEach((s) => {
+          if (!s.dragging) return;
+          endDrag(s);
+        });
+      });
+
+      // Keep them inside viewport on resize (for the physics position)
+      window.addEventListener("resize", () => {
+        updateSizes();
+        state.forEach((s) => {
+          const { minX, maxX, minY, maxY } = getBounds(s);
+          s.baseX = Math.max(minX, Math.min(s.baseX, maxX));
+          s.baseY = Math.max(minY, Math.min(s.baseY, maxY));
+          s.targetX = s.baseX;
+          s.targetY = s.baseY;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

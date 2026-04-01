@@ -1,0 +1,4 @@
+.astro/
+dist/
+node_modules/
+public/_local_assets/

@@ -1,0 +1,99 @@
+---
+import Layout from "@/layouts/layout.astro";
+import { getCollection } from "astro:content";
+
+const releases = await getCollection("releases");
+releases.sort(
+  (a, b) => new Date(b.data.releaseDate).getTime() - new Date(a.data.releaseDate).getTime()
+);
+
+const projects = [
+  {
+    title: "Imaginary Paradox",
+    href: "/external_pages/Imaginary_paradox/index2.html",
+    date: "2024-07-01",
+    meta: "AI visual exploration",
+    external: false,
+  },
+  {
+    title: "Selected Works 2020-2023",
+    href: "/projects/selected-works/",
+    date: "2023-05-01",
+    meta: "Fanzine, merch",
+    external: false,
+  },
+  ...releases.map((release) => ({
+    title: release.data.title,
+    href: `/projects/${release.slug}/`,
+    date: release.data.releaseDate,
+    meta: release.data.artist.join(", "),
+    external: false,
+  })),
+].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+---
+
+<Layout title="Projects">
+  <main class="default-layout projects-page">
+    <header class="projects-page__header">
+      <h1>Projects</h1>
+      <p>A direct index of releases and related project pages.</p>
+    </header>
+
+    <ul class="projects-page__list">
+      {
+        projects.map((project) => (
+          <li>
+            <a
+              class="projects-page__link"
+              href={project.href}
+              target={project.external ? "_blank" : undefined}
+              rel={project.external ? "noopener noreferrer" : undefined}
+            >
+              <span>{project.title}</span>
+              <span>{project.meta}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Layout>
+
+<style>
+  .projects-page {
+    @apply gap-10 lg:gap-14;
+  }
+
+  .projects-page__header {
+    @apply flex flex-col gap-3 max-w-2xl;
+
+    h1 {
+      @apply text-3xl lg:text-5xl font-cindie;
+    }
+
+    p {
+      @apply text-sm lg:text-base text-foreground/80;
+    }
+  }
+
+  .projects-page__list {
+    @apply flex flex-col border border-foreground;
+  }
+
+  .projects-page__link {
+    @apply grid gap-1.5 px-4 py-3 border-b border-foreground transition-colors;
+    @apply hover:bg-background-accent md:grid-cols-[minmax(0,1fr)_auto] md:items-center;
+
+    span:first-child {
+      @apply text-base lg:text-xl font-cindie;
+    }
+
+    span:last-child {
+      @apply text-[10px] lg:text-xs uppercase tracking-[0.16em] text-foreground/70;
+    }
+  }
+
+  .projects-page__list li:last-child .projects-page__link {
+    @apply border-b-0;
+  }
+</style>

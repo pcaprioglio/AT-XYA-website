@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Imaginary Paradox · Background Video</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    /* === FONTS (same as your current version) === */
+    @font-face {
+      font-family: "Akzidenz";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Akzidenz-grotesk-be-bold-extended.ttf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Bigshoulder";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/BigShouldersDisplay-Regular.ttf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Baseneue";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/BaseNeue-Wide.ttf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "RMmono";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/rmmono-semibold.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Cindie";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/CindieMono-D.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "SyncroMono";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/syncrotrial-mono.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Stretch";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/StretchPro.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "SyncroBook";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/syncrotrial-book.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "CHET";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/CHETKIYTYPEFACE.ttf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Ade";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Ade-Display.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Ade";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/AdeNet.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Brutal";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/COWARD-SICKAGAIN.otf");
+      font-display: fallback;
+    }
+
+    :root {
+      --bg: #000000;
+      --fg: rgb(184, 255, 189);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden; /* the viewport itself does NOT scroll */
+      min-height: 100vh;
+      font-family: 'Ade', system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background-color: #000000;
+    }
+
+    /* === BACKGROUND VIDEO LAYER === */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-layer video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(0px) brightness(1); /* blur + darken */
+      transform: scale(1.06);              /* avoid blur edges */
+      opacity: 1;                       /* overall opacity */
+    }
+
+    /* extra dark overlay to help text readability */
+    .bg-layer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at top,
+        rgba(0, 0, 0, 0.35),
+        rgba(0, 0, 0, 0.85)
+      );
+      pointer-events: none;
+    }
+
+    /* === SCROLLABLE TEXT LAYER === */
+    .scroll-wrapper {
+      position: fixed;
+      inset: 0;
+      overflow-y: auto;   /* ONLY this scrolls */
+      overflow-x: hidden;
+      z-index: 1;
+    }
+
+    .page {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      margin: 20px 0 8px;
+      font-family: Brutal, system-ui, sans-serif;
+      font-size: 5vw;
+      color: var(--fg);
+      text-align: center;
+    }
+
+    h2 {
+      margin: 0 0 24px;
+      font-family: Ade, system-ui, sans-serif;
+      font-size: 1.8vw;
+      color: var(--fg);
+      text-align: center;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      font-size: 1.2rem;
+      color: rgba(245, 245, 247, 0.94);
+      text-align: center;
+    }
+
+    .hint {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: rgba(245, 245, 247, 0.65);
+      text-align: center;
+    }
+
+    .manifesto {
+      text-align: center;
+      font-style: italic;
+    }
+
+    .chatgpt-epigraph,
+    .chatgpt-voice {
+      color: var(--fg);
+      text-align: center;
+      font-family: Ade;
+    }
+
+    .chatgpt-voice {
+      font-style: italic;
+      padding-left: 0.75rem;
+      margin: 1.25rem 0;
+      font-size: 1.2rem;
+    }
+
+    .chatgpt-attrib {
+      font-size: 1rem;
+    }
+
+    .chatgpt-label {
+      font-weight: bold;
+    }
+
+    @media only screen and (max-width: 600px) {
+      h1 {
+        font-size: 6vw;
+      }
+
+      h2 {
+        font-size: 4vw;
+      }
+
+      p {
+        margin: 0 0 1rem;
+        font-size: 1rem;
+        color: rgba(245, 245, 247, 0.95);
+        text-align: justify;
+      }
+
+      .chatgpt-voice {
+        font-size: 1rem;
+      }
+
+      .page {
+        padding: 24px 12px 60px;
+        padding-left: 13vw;
+        padding-right: 13vw;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Background video layer -->
+  <div class="bg-layer">
+    <video autoplay muted loop playsinline>
+      <!-- 🔁 Replace this with your desired background video -->
+      <source src="/_local_assets/external_pages/Imaginary_paradox/assets/videos/flesh_fluid_3_short.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <!-- Scrollable text layer (only this scrolls) -->
+  <div class="scroll-wrapper">
+    <div class="page" id="page">
+      <!-- content.html will be injected here -->
+    </div>
+  </div>
+
+  <!-- Load your manifesto from content.html -->
+  <script>
+    fetch("content_caps.html")
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById("page").innerHTML = html;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/layout.astro";
+import Release from "@/components/release.astro";
+
+export async function getStaticPaths() {
+  const releases = await getCollection("releases");
+
+  return releases.map((release) => ({
+    params: { slug: release.slug },
+    props: { release },
+  }));
+}
+
+const { release } = Astro.props;
+---
+
+<Layout title={release.data.title}>
+  <main class="default-layout">
+    <Release release={release} index={0} />
+  </main>
+</Layout>

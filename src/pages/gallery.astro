@@ -1,12 +1,87 @@
 ---
 import Layout from "../layouts/layout.astro";
 import { getCollection } from "astro:content";
-import GalleryComponent from "@/components/gallery.astro";
-const items = await getCollection("gallery");
+
+const items = (await getCollection("gallery"))
+  .filter(
+    (item) => !["imaginary-paradox-2024", "selected-work-2023"].includes(item.slug)
+  )
+  .map((item) => {
+    const sourceName = item.data.tags[1];
+    const kindLabel =
+      item.data.kind === "soundcloud" || item.data.kind === "youtube"
+        ? "Radio Show"
+        : item.data.description.toLowerCase().includes("interview")
+          ? "Interview"
+          : "Feature";
+
+    return {
+      title: item.data.title,
+      href: item.data.link,
+      date: item.data.tags[0],
+      meta: sourceName ? `${kindLabel}, ${sourceName}` : kindLabel,
+    };
+  })
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 ---
 
-<Layout title="Gallery" withFooter={false}>
-  <main class="default-layout">
-    <GalleryComponent items={items} />
+<Layout title="News" withFooter={false}>
+  <main class="default-layout news-page">
+    <header class="news-page__header">
+      <h1>News</h1>
+      <p>A direct index of radio shows, interviews, and features.</p>
+    </header>
+
+    <ul class="news-page__list">
+      {
+        items.map((item) => (
+          <li>
+            <a class="news-page__link" href={item.href} target="_blank" rel="noopener noreferrer">
+              <span>{item.title}</span>
+              <span>{item.meta}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </main>
 </Layout>
+
+<style>
+  .news-page {
+    @apply gap-10 lg:gap-14;
+  }
+
+  .news-page__header {
+    @apply flex flex-col gap-3 max-w-2xl;
+
+    h1 {
+      @apply text-3xl lg:text-5xl font-cindie;
+    }
+
+    p {
+      @apply text-sm lg:text-base text-foreground/80;
+    }
+  }
+
+  .news-page__list {
+    @apply flex flex-col border border-foreground;
+  }
+
+  .news-page__link {
+    @apply grid gap-2 px-4 py-4 border-b border-foreground transition-colors;
+    @apply hover:bg-background-accent md:grid-cols-[minmax(0,1fr)_auto] md:items-center;
+
+    span:first-child {
+      @apply text-lg lg:text-2xl font-cindie;
+    }
+
+    span:last-child {
+      @apply text-xs lg:text-sm uppercase tracking-[0.2em] text-foreground/70;
+    }
+  }
+
+  .news-page__list li:last-child .news-page__link {
+    @apply border-b-0;
+  }
+</style>

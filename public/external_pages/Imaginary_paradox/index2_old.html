@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imaginary Paradox</title>
+    <style>
+
+        @font-face {
+        font-family: "Akzidenz";
+        src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Akzidenz-grotesk-be-bold-extended.ttf");
+        font-display: fallback;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* height: 100vh;  */
+            background-color: #000000;
+            background-image: url("/_local_assets/external_pages/Imaginary_paradox/AD_00001.png");
+            background-size: 100% auto;
+            backdrop-filter: blur(20px);
+        }
+
+        h2 {
+            margin-top: 20px;
+            font-family: Akzidenz;
+            font-size: 2vw;
+            color: rgb(184, 255, 189) ;
+            /* letter-spacing: 0.5vw; */
+        }
+
+        h1 {
+            margin-top: 20px;
+            font-family: Akzidenz;
+            font-size: 3vw;
+            color: rgb(184, 255, 189); 
+            /* letter-spacing: 2vw; */
+
+        }
+
+        .video-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* Three equally spaced columns */
+            gap: 5vw; /* Gap between columns */
+            padding: 20px;
+            /* width: 100vw; */
+        }
+
+        .videos-container {
+            background-color: #000000;
+            padding: 10px;
+            border: 1px solid #000000;
+            text-align: center;
+            width: 22vw;
+        }
+
+        @media only screen and (max-width: 600px) {
+            .video-container  {
+                display: grid;
+            grid-template-columns: repeat(1, 1fr); /* Three equally spaced columns */
+            gap: 5vw; /* Gap between columns */
+            padding: 20px;
+            }
+
+            .videos-container {
+            background-color: #000000;
+            padding: 8px;
+            border: 1px solid #000000;
+            text-align: center;
+            width: 80vw;
+            }
+
+            h2 {
+            margin-top: 20px;
+            font-family: Akzidenz;
+            font-size: 4vw;
+            color: rgb(184, 255, 189) ;
+            /* letter-spacing: 0.5vw; */
+            text-align: center;
+
+            }
+
+            h1 {
+            margin-top: 20px;
+            font-family: Akzidenz;
+            font-size: 6vw;
+            color: rgb(184, 255, 189); 
+            text-align: center;
+
+             }
+
+             body {
+                margin: 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                /* height: 100vh;  */
+                background-color: #000000;
+                background-image: url("/_local_assets/external_pages/Imaginary_paradox/AD_00001.png");
+                background-size: 100% auto;
+
+                -webkit-backdrop-filter: blur(20px)!important;
+                backdrop-filter: blur(20px)!important;
+            }
+            }
+        
+    </style>
+</head>
+
+<body>
+    <h1>IMAGINARY PARADOX</h1>
+    <h2>Are Machines Ready to Imagine an Alternative Future?</h2>
+
+    <div class="video-container">
+            <video autoplay muted loop playsinline class="videos-container">
+                <source src="AD_00001.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+       
+            <video autoplay muted loop playsinline class="videos-container">
+                <source src="AD_00002.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+       
+            <video autoplay muted loop playsinline class="videos-container">
+                <source src="AD_00003.mp4" type="video/mp4" >
+                Your browser does not support the video tag.
+            </video>
+    </div>
+</body>
+</html>
