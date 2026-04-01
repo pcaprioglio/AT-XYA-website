@@ -1,6 +1,8 @@
 ---
 import Layout from "../layouts/layout.astro";
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+import newsHeading from "@/images/_local/section-headings/news.png";
 
 const items = (await getCollection("gallery"))
   .filter(
@@ -19,7 +21,9 @@ const items = (await getCollection("gallery"))
       title: item.data.title,
       href: item.data.link,
       date: item.data.tags[0],
-      meta: sourceName ? `${kindLabel}, ${sourceName}` : kindLabel,
+      meta: sourceName
+        ? `${kindLabel}, ${sourceName}, ${new Date(item.data.tags[0]).getFullYear()}`
+        : `${kindLabel}, ${new Date(item.data.tags[0]).getFullYear()}`,
     };
   })
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
@@ -28,8 +32,18 @@ const items = (await getCollection("gallery"))
 <Layout title="News" withFooter={false}>
   <main class="default-layout news-page">
     <header class="news-page__header">
-      <h1>News</h1>
-      <p>A direct index of radio shows, interviews, and features.</p>
+      <div class="news-page__art">
+        <Image
+          class="dark:invert"
+          src={newsHeading}
+          alt="News"
+          widths={[288, 576, 900]}
+          sizes="(max-width: 1024px) 24rem, 36rem"
+          loading="eager"
+          format="webp"
+        />
+      </div>
+      <p>index of radio shows, interviews, and features.</p>
     </header>
 
     <ul class="news-page__list">
@@ -49,39 +63,61 @@ const items = (await getCollection("gallery"))
 
 <style>
   .news-page {
-    @apply gap-10 lg:gap-14;
+    @apply gap-10 lg:gap-14 w-full min-w-0 overflow-x-hidden;
   }
 
   .news-page__header {
-    @apply flex flex-col gap-3 max-w-2xl;
+    @apply grid min-h-[10rem] lg:min-h-[14rem];
+    grid-template-rows: 1fr auto;
+  }
 
-    h1 {
-      @apply text-3xl lg:text-5xl font-cindie;
-    }
+  .news-page__art {
+    @apply self-end w-full max-w-[24rem] lg:max-w-[36rem];
+    height: 8.5rem;
+  }
 
-    p {
-      @apply text-sm lg:text-base text-foreground/80;
+  .news-page__art img {
+    @apply h-full w-full;
+    object-fit: contain;
+    object-position: left bottom;
+  }
+
+  .news-page__header p {
+    @apply -mt-5 text-sm lg:-mt-7 lg:text-base text-foreground/80;
+  }
+
+  @screen lg {
+    .news-page__art {
+      height: 12rem;
     }
   }
 
   .news-page__list {
-    @apply flex flex-col border border-foreground;
+    @apply flex flex-col w-full min-w-0;
   }
 
   .news-page__link {
-    @apply grid gap-1.5 px-4 py-3 border-b border-foreground transition-colors;
-    @apply hover:bg-background-accent md:grid-cols-[minmax(0,1fr)_auto] md:items-center;
+    @apply grid gap-0 px-0 py-1 transition-colors w-full min-w-0;
+    @apply hover:bg-background-accent/0 md:grid-cols-[minmax(0,1fr)_auto] md:items-center;
 
     span:first-child {
-      @apply text-base lg:text-xl font-cindie;
+      @apply block min-w-0 text-3xl leading-[0.88] lg:text-6xl font-cindie;
+      overflow-wrap: anywhere;
     }
 
     span:last-child {
-      @apply text-[10px] lg:text-xs uppercase tracking-[0.16em] text-foreground/70;
+      @apply block max-w-full overflow-hidden text-ellipsis whitespace-nowrap;
+      @apply text-[10px] lg:text-xs uppercase tracking-[0.12em] text-foreground/70 md:pb-1;
     }
   }
 
-  .news-page__list li:last-child .news-page__link {
-    @apply border-b-0;
+  .news-page__list li {
+    margin-bottom: -0.35rem;
+  }
+
+  @screen lg {
+    .news-page__list li {
+      margin-bottom: -0.7rem;
+    }
   }
 </style>

@@ -1,61 +1,99 @@
 ---
-import { Image } from "astro:assets";
 import Layout from "../layouts/layout.astro";
-import AnimatedCircle from "../components/animated-circle.astro";
-
-import logoImage from "../images/logo-stretched-vertical.png";
 ---
 
 <Layout title="Home" withFooter={false}>
-  <main>
-    <Image
-      src={logoImage}
-      alt="at-xya logo"
-      class="big-logo big-logo--left"
-      width={249}
-      height={1921}
-    />
-    <AnimatedCircle />
-    <Image
-      src={logoImage}
-      alt="at-xya logo"
-      class="big-logo big-logo--right"
-      width={249}
-      height={1921}
-    />
+  <main class="home-hero">
+    <div class="home-hero__bg" aria-hidden="true">
+      <video autoplay muted loop playsinline>
+        <source
+          src="/_local_assets/external_pages/Imaginary_paradox/assets/videos/flesh_fluid_3_short.mp4"
+          type="video/mp4"
+        />
+      </video>
+    </div>
+    <div class="home-hero__inner">
+      <img
+        class="home-hero__image"
+        src="/_local_assets/external_pages/Imaginary_paradox/assets/Asset 8@4x.png"
+        alt="Imaginary Paradox"
+      />
+      <h2>
+        “SHOULD WE IMAGINE A WORLD WITHOUT SCARCITY OR SIMPLY ONE IN WHICH LUXURY GOODS ARE
+        PINK?”
+      </h2>
+    </div>
+    <p class="home-hero__status">coming soon</p>
   </main>
 </Layout>
 
-<style is:global>
-  main {
-    @apply container px-4 lg:px-0 mx-auto grid lg:grid-cols-[1fr_50%_1fr]  2xl:grid-cols-[1fr_60%_1fr]  items-center justify-center overflow-hidden;
-    @apply h-[calc(100svh_-_var(--nav-height))];
-    @apply max-h-[calc(100svh_-_var(--nav-height))];
+<style>
+  @font-face {
+    font-family: "Ade";
+    src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Ade-Display.otf");
+    font-display: fallback;
   }
 
-  .big-logo {
-    max-height: 80vh;
-    width: max-content;
-    @apply invert dark:invert-0 drop-shadow-2xl;
-    @apply hidden relative lg:block;
-    animation: opacity-load 3s ease-in-out;
-    mix-blend-mode: difference;
-
-    &--left {
-      @apply left-0;
-    }
-    &--right {
-      @apply right-0 rotate-180 justify-self-end;
-    }
+  .home-hero {
+    @apply relative min-h-[calc(100svh_-_var(--nav-height))] flex items-center justify-center px-4 overflow-hidden;
   }
 
-  .dark {
-    .big-logo {
-      mix-blend-mode: color-dodge;
+  .home-hero__bg {
+    @apply absolute inset-0 overflow-hidden;
+    z-index: 0;
+  }
+
+  .home-hero__bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.68;
+    transform: scale(1.06);
+  }
+
+  :global(.dark) .home-hero__bg video {
+    opacity: 0.42;
+  }
+
+  .home-hero__inner {
+    @apply relative z-10 w-full flex flex-col items-center;
+  }
+
+  .home-hero__image {
+    width: 100%;
+    max-width: 1100px;
+    height: auto;
+    display: block;
+  }
+
+  h2 {
+    margin: -0.1em 0 0;
+    font-family: Ade, system-ui, sans-serif;
+    font-size: 1.8vw;
+    color: rgb(186, 255, 184);
+    text-align: center;
+    line-height: 1.05;
+    max-width: 900px;
+  }
+
+  .home-hero__status {
+    @apply absolute left-1/2;
+    bottom: 4rem;
+    margin: 0;
+    transform: translateX(-50%);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: hsl(var(--foreground) / 0.8);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    h2 {
+      font-size: 1rem;
+      max-width: 34rem;
     }
   }
 </style>
-
-<body>    
-  <script src="https://cdn.popupsmart.com/bundle.js" data-id="935028" async defer></script>
-</body>

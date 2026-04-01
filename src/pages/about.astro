@@ -8,7 +8,7 @@ import "@/styles/fonts.css";
 
 const {
   render,
-  data: { name, subtitle, image, country, city, socialUrls },
+  data: { name, image, socialUrls },
 } = await getEntry("artists", "at-xya");
 
 const { Content } = await render();
@@ -17,7 +17,9 @@ const images = import.meta.glob<{ default: ImageMetadata }>(
   "/src/images/artists/*.{jpeg,jpg,png,gif}"
 );
 
-if (!images[image])
+const importedImage = image.startsWith("/src/images/") ? images[image] : undefined;
+
+if (image.startsWith("/src/images/") && !importedImage)
   throw new Error(`"${image}" does not exist in glob: "/src/images/artists/*.{jpeg,jpg,png,gif}"`);
 ---
 
@@ -25,24 +27,22 @@ if (!images[image])
   <main class="default-layout">
     <article>
       <div>
-        <Image
-          src={images[image]()}
-          alt={name}
-          widths={[540, 900, 1600]}
-          sizes={`(max-width: 360px) 540px, (max-width: 720px) 900px, 1600px`}
-          loading="eager"
-        />
+        {
+          importedImage ? (
+            <Image
+              src={importedImage()}
+              alt={name}
+              widths={[540, 900, 1600]}
+              sizes={`(max-width: 360px) 540px, (max-width: 720px) 900px, 1600px`}
+              loading="eager"
+            />
+          ) : (
+            <img src={image} alt={name} loading="eager" />
+          )
+        }
       </div>
 
       <div class="content">
-        <header>
-          <WordJuggler>
-            <!-- <span class="floating-animation delay-1">{city}/{country}</span> -->
-            <h1 class="floating-animation delay-3">{name}</h1>
-            <h2 class="floating-animation delay-2">{subtitle}</h2>
-          </WordJuggler>
-        </header>
-
         <WordJuggler class="floating-animation">
           <Content />
         </WordJuggler>
@@ -79,18 +79,12 @@ if (!images[image])
       @apply flex flex-col gap-y-8;
     }
 
-    img {
-      @apply w-full h-auto shadow-md;
+    .content :global(p + p) {
+      margin-top: 1rem;
     }
 
-    header {
-      @apply flex flex-col gap-y-4;
-      h1 {
-        @apply text-2xl lg:text-4xl font-cindie leading-loose;
-      }
-      h2 {
-        @apply text-2xl font-medium font-rmmono-regular;
-      }
+    img {
+      @apply w-full h-auto shadow-md;
     }
   }
 </style>

@@ -1,6 +1,8 @@
 ---
 import Layout from "@/layouts/layout.astro";
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+import projectsHeading from "@/images/_local/section-headings/projects.png";
 
 const releases = await getCollection("releases");
 releases.sort(
@@ -12,31 +14,41 @@ const projects = [
     title: "Imaginary Paradox",
     href: "/external_pages/Imaginary_paradox/index2.html",
     date: "2024-07-01",
-    meta: "AI visual exploration",
-    external: false,
+    meta: "AV Project, AI visual exploration, 2024",
+    external: true,
   },
   {
     title: "Selected Works 2020-2023",
     href: "/projects/selected-works/",
     date: "2023-05-01",
-    meta: "Fanzine, merch",
+    meta: "Fanzine, merch, 2023",
     external: false,
   },
   ...releases.map((release) => ({
     title: release.data.title,
     href: `/projects/${release.slug}/`,
     date: release.data.releaseDate,
-    meta: release.data.artist.join(", "),
+    meta: `Album, ${release.data.artist.join(", ")}, ${new Date(release.data.releaseDate).getFullYear()}`,
     external: false,
   })),
 ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 ---
 
-<Layout title="Projects">
+<Layout title="Projects" withFooter={false}>
   <main class="default-layout projects-page">
     <header class="projects-page__header">
-      <h1>Projects</h1>
-      <p>A direct index of releases and related project pages.</p>
+      <div class="projects-page__art">
+        <Image
+          class="dark:invert"
+          src={projectsHeading}
+          alt="Projects"
+          widths={[384, 768, 1200]}
+          sizes="(max-width: 1024px) 24rem, 36rem"
+          loading="eager"
+          format="webp"
+        />
+      </div>
+      <p>index of releases and related visual project pages.</p>
     </header>
 
     <ul class="projects-page__list">
@@ -61,39 +73,61 @@ const projects = [
 
 <style>
   .projects-page {
-    @apply gap-10 lg:gap-14;
+    @apply gap-10 lg:gap-14 w-full min-w-0 overflow-x-hidden;
   }
 
   .projects-page__header {
-    @apply flex flex-col gap-3 max-w-2xl;
+    @apply grid min-h-[10rem] lg:min-h-[14rem];
+    grid-template-rows: 1fr auto;
+  }
 
-    h1 {
-      @apply text-3xl lg:text-5xl font-cindie;
-    }
+  .projects-page__art {
+    @apply self-end w-full max-w-[24rem] lg:max-w-[36rem];
+    height: 8.5rem;
+  }
 
-    p {
-      @apply text-sm lg:text-base text-foreground/80;
+  .projects-page__art img {
+    @apply h-full w-full;
+    object-fit: contain;
+    object-position: left bottom;
+  }
+
+  .projects-page__header p {
+    @apply -mt-5 text-sm lg:-mt-7 lg:text-base text-foreground/80;
+  }
+
+  @screen lg {
+    .projects-page__art {
+      height: 12rem;
     }
   }
 
   .projects-page__list {
-    @apply flex flex-col border border-foreground;
+    @apply flex flex-col w-full min-w-0;
   }
 
   .projects-page__link {
-    @apply grid gap-1.5 px-4 py-3 border-b border-foreground transition-colors;
-    @apply hover:bg-background-accent md:grid-cols-[minmax(0,1fr)_auto] md:items-center;
+    @apply grid gap-0 px-0 py-1 transition-colors w-full min-w-0;
+    @apply hover:bg-background-accent/0 md:grid-cols-[minmax(0,1fr)_auto] md:items-center;
 
     span:first-child {
-      @apply text-base lg:text-xl font-cindie;
+      @apply block min-w-0 text-3xl leading-[0.88] lg:text-6xl font-cindie;
+      overflow-wrap: anywhere;
     }
 
     span:last-child {
-      @apply text-[10px] lg:text-xs uppercase tracking-[0.16em] text-foreground/70;
+      @apply block max-w-full overflow-hidden text-ellipsis whitespace-nowrap;
+      @apply text-[10px] lg:text-xs uppercase tracking-[0.12em] text-foreground/70 md:pb-1;
     }
   }
 
-  .projects-page__list li:last-child .projects-page__link {
-    @apply border-b-0;
+  .projects-page__list li {
+    margin-bottom: -0.35rem;
+  }
+
+  @screen lg {
+    .projects-page__list li {
+      margin-bottom: -0.7rem;
+    }
   }
 </style>

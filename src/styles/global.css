@@ -83,6 +83,8 @@
 
   html {
     @apply bg-background text-foreground;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
   body {
     @apply min-h-[100svh] font-jetbrains text-foreground;

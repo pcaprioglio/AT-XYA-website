@@ -1,0 +1,55 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/layout.astro";
+import AnimatedCircle from "../components/animated-circle.astro";
+
+import logoImage from "../images/logo-stretched-vertical.png";
+---
+
+<Layout title="Home Archive" withFooter={false}>
+  <main class="home-archive">
+    <Image
+      src={logoImage}
+      alt="at-xya logo"
+      class="big-logo big-logo--left"
+      width={249}
+      height={1921}
+    />
+    <AnimatedCircle />
+    <Image
+      src={logoImage}
+      alt="at-xya logo"
+      class="big-logo big-logo--right"
+      width={249}
+      height={1921}
+    />
+  </main>
+</Layout>
+
+<style>
+  .home-archive {
+    @apply container px-4 lg:px-0 mx-auto grid lg:grid-cols-[1fr_50%_1fr] 2xl:grid-cols-[1fr_60%_1fr] items-center justify-center overflow-hidden;
+    @apply h-[calc(100svh_-_var(--nav-height))] max-h-[calc(100svh_-_var(--nav-height))];
+  }
+
+  .big-logo {
+    max-height: 80vh;
+    width: max-content;
+    @apply invert dark:invert-0 drop-shadow-2xl;
+    @apply hidden relative lg:block;
+    animation: opacity-load 3s ease-in-out;
+    mix-blend-mode: difference;
+
+    &--left {
+      @apply left-0;
+    }
+
+    &--right {
+      @apply right-0 rotate-180 justify-self-end;
+    }
+  }
+
+  :global(.dark) .big-logo {
+    mix-blend-mode: color-dodge;
+  }
+</style>
