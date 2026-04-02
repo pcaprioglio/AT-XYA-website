@@ -148,10 +148,10 @@
 
 @keyframes change-text-color {
   from {
-    color: rgb(191, 122, 255);
+    color: rgb(0, 255, 234);
   }
   to {
-    color: rgb(124, 235, 255);
+    color: rgb(203, 124, 255);
   }
 }
 
