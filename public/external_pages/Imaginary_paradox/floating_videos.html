@@ -14,8 +14,14 @@
 
     @font-face {
       font-family: "Ade";
-      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Ade-Display.otf");
-      font-display: fallback;
+      src:
+        local("Ade"),
+        local("AdeDisplay"),
+        url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Ade-Display.woff2") format("woff2"),
+        url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Ade-Display.otf") format("opentype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
     }
 
     :root {

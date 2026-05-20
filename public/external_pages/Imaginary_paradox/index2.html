@@ -65,8 +65,14 @@
 
     @font-face {
       font-family: "Ade";
-      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Ade-Display.otf");
-      font-display: fallback;
+      src:
+        local("Ade"),
+        local("AdeDisplay"),
+        url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Ade-Display.woff2") format("woff2"),
+        url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Ade-Display.otf") format("opentype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
     }
 
     @font-face {
@@ -83,8 +89,14 @@
 
     @font-face {
       font-family: "Blacker";
-      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Blacker-Mono-Regular-TRIAL.ttf");
-      font-display: fallback;
+      src:
+        local("Blacker Mono Trial Regular"),
+        local("BlackerMonoTrial-Regular"),
+        url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Blacker-Mono-Regular-TRIAL.woff2") format("woff2"),
+        url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Blacker-Mono-Regular-TRIAL.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
     }
 
     :root {
@@ -244,6 +256,7 @@
 
     p {
       margin: 0 0 1rem;
+      font-family: Blacker, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 1.2rem;
       color: rgba(245, 245, 247, 0.92);
       text-align:center;
@@ -345,6 +358,7 @@
 
     p {
       margin: 0 0 1rem;
+      font-family: Blacker, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 1rem;
       color: rgba(245, 245, 247, 0.92);
       text-align:center;
