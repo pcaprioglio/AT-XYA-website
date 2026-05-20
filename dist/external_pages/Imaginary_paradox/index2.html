@@ -282,6 +282,25 @@
       width: auto;
     }
 
+    .nav-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 148px;
+      height: 42px;
+      padding: 0 18px;
+      border: 1px solid rgba(245, 245, 247, 0.75);
+      color: var(--fg);
+      font-family: Ade, system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-sizing: border-box;
+    }
+
     .nav-left {
       left: 18px;
     }
@@ -404,9 +423,48 @@
       height: 34px;
     }
 
+    .nav-label {
+      min-width: 112px;
+      height: 34px;
+      padding: 0 12px;
+      font-size: 0.8rem;
+    }
+
+    .intro-nav-left {
+      left: calc(50% - 72px);
+      transform: translateX(-100%);
+    }
+
+    .intro-nav-right {
+      display: inline-flex;
+      left: calc(50% + 72px);
+      right: auto;
+      transform: none;
+    }
+
+    .intro-nav-left:hover,
+    .intro-nav-left:focus-visible {
+      transform: translate(-100%, -2px);
+    }
+
+    .intro-nav-right:hover,
+    .intro-nav-right:focus-visible {
+      transform: translateY(-2px);
+    }
+
     .nav-button:hover,
     .nav-button:focus-visible {
       transform: translate(-50%, -2px);
+    }
+
+    .intro-nav-left:hover,
+    .intro-nav-left:focus-visible {
+      transform: translate(-100%, -2px);
+    }
+
+    .intro-nav-right:hover,
+    .intro-nav-right:focus-visible {
+      transform: translateY(-2px);
     }
      .closing-text{
       font-family: Brutal;
@@ -444,16 +502,16 @@
   </div>
 
   <div class="button-bar" aria-hidden="true"></div>
-  <a class="nav-button nav-left" href="floating_videos.html" aria-label="Floating Videos">
-    <img src="/_local_assets/external_pages/Imaginary_paradox/assets/videos_button@4x.png" alt="Floating Videos">
+  <a class="nav-button nav-left intro-nav-left" href="essay.html" aria-label="Read Essay">
+    <span class="nav-label">Essay</span>
   </a>
-  <a class="nav-button nav-right" href="floating_videos.html" aria-label="Floating Videos">
+  <a class="nav-button nav-right intro-nav-right" href="floating_videos.html" aria-label="Floating Videos">
     <img src="/_local_assets/external_pages/Imaginary_paradox/assets/videos_button@4x.png" alt="Floating Videos">
   </a>
 
 
 <script>
-fetch("content.html")
+fetch("intro.html")
   .then(r => r.text())
   .then(html => {
       document.getElementById("page").innerHTML = html;

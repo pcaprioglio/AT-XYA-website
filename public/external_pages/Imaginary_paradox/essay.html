@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- head stuff -->
+
+  <meta charset="UTF-8" />
+  <title>Imaginary Paradox</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+
+    @font-face {
+      font-family: "Akzidenz";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Akzidenz-grotesk-be-bold-extended.ttf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Bigshoulder";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/BigShouldersDisplay-Regular.ttf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Baseneue";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/BaseNeue-Wide.ttf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "RMmono";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/rmmono-semibold.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Cindie";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/CindieMono-D.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "SyncroMono";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/syncrotrial-mono.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Stretch";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/StretchPro.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "SyncroBook";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/syncrotrial-book.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "CHET";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/CHETKIYTYPEFACE.ttf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Ade";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Ade-Display.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Brutal";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/ECLIPSE-SickAgain.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Arketa";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/OOArketaTrial-Regular.otf");
+      font-display: fallback;
+    }
+
+    @font-face {
+      font-family: "Blacker";
+      src: url("/_local_assets/external_pages/Imaginary_paradox/assets/fonts/Blacker-Mono-Regular-TRIAL.ttf");
+      font-display: fallback;
+    }
+
+    :root {
+      --bg: #000000;
+      /* --fg: rgb(184, 255, 189); */
+      --fg: rgb(186, 255, 184);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+    .hero-image {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 40px 0 0px;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 1100px; /* adjust if you want wider/narrower */
+      height: auto;
+      display: block;
+    }
+
+        /* === BACKGROUND VIDEO LAYER === */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-layer video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(0px) brightness(1); /* blur + darken */
+      transform: scale(1.06);              /* avoid blur edges */
+      opacity: 1;                       /* overall opacity */
+    }
+
+    /* extra dark overlay to help text readability */
+    .bg-layer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at top,
+        rgba(0, 0, 0, 0.25),
+        rgba(0, 0, 0, 0.65)
+      );
+      pointer-events: none;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden; /* the viewport itself does NOT scroll */
+      min-height: 100vh;
+      font-family: 'Blacker', system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif
+        ;
+      background-color: #000000;
+    }
+
+    /* Fixed blurred background layer */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      /* background-image: url("/_local_assets/external_pages/Imaginary_paradox/AD_00001.png"); */
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      filter: blur(0px);
+      transform: scale(1.05); /* avoid blur edges */
+      z-index: 0;
+    }
+
+    /* FULL-WIDTH fixed layer for videos (on top of background) */
+    #video-layer {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;  /* layer ignores events, videos handle them */
+      z-index: 2;
+    }
+
+    /* FREE-FLOATING videos inside the full-width layer */
+    .video-floater {
+      position: absolute;
+      top: 0;
+      left: 0;
+      /* background-color: #000000;
+      padding: 10px; */
+      border: 10px solid #000000;  
+      text-align: center;
+      width: 22vw;
+      max-width: 260px;
+      min-height: 200px;
+      cursor: grab;
+      user-select: none;
+      transition: box-shadow 0.15s ease-out;
+      will-change: transform;
+      pointer-events: auto;        /* videos can be clicked/dragged */
+      z-index: 1;                 /* JS will keep increasing this */
+      touch-action: none;          /* allow custom touch-drag without browser panning */
+    }
+
+    .video-floater.dragging {
+      cursor: grabbing;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+    }
+
+    .video-floater video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Scrollable text wrapper sitting above background but below videos */
+    .scroll-wrapper {
+      position: fixed;
+      inset: 0;
+      overflow-y: auto;   /* ONLY this scrolls */
+      overflow-x: hidden;
+      z-index: 1;
+    }
+
+    /* Central text column */
+    .page {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      margin: 20px 0 8px;
+      font-family: Brutal, system-ui, sans-serif;
+      font-size: 5vw;
+      color: var(--fg);
+      text-align: center;
+    }
+
+    h2 {
+      margin: 0 0 24px;
+      font-family: Ade, system-ui, sans-serif;
+      font-size: 1.8vw;
+      color: var(--fg);
+      text-align: center;
+      
+    }
+
+    p {
+      margin: 0 0 1rem;
+      font-size: 1.2rem;
+      color: rgba(245, 245, 247, 0.92);
+      text-align:center;
+    }
+
+    .hint {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: rgba(245, 245, 247, 0.65);
+      text-align: center;
+    }
+
+    .nav-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      position: fixed;
+      bottom: 40px;
+      z-index: 4;
+    }
+
+    .nav-button:hover,
+    .nav-button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-button img {
+      display: block;
+      height: 42px;
+      width: auto;
+    }
+
+    .nav-left {
+      left: 40px;
+    }
+
+    .nav-right {
+      right: 40px;
+    }
+
+    .manifesto{
+        text-align: center;
+        /* font-style: italic; */
+
+    }
+
+    .chatgpt-epigraph,
+    .chatgpt-voice {
+    color: var(--fg); 
+    text-align: center;       /* different color for ChatGPT voice */
+    font-family: Ade;
+    }
+
+    .chatgpt-voice {
+    font-style: italic;
+    /* border-left: 2px solid var(--fg); */
+    padding-left: 0.75rem;
+    margin: 1.25rem 0;
+    font-size: 1.2rem;
+
+    }
+
+    .chatgpt-attrib{
+        font-size: 1rem;
+
+    }
+
+    .chatgpt-label {
+    font-weight: bold;
+    }
+
+    .closing-text{
+      font-family: Brutal;
+      font-size: 1.5rem;
+      color: var(--fg);
+    }
+
+    @media only screen and (max-width: 600px) {
+    .bg-layer video {
+      transform: rotateX(180deg) scale(1.12) !important;
+      -webkit-transform: rotateX(180deg) scale(1.12) !important;
+      transform-origin: center;
+      object-position: center;
+    }
+
+    h1 {
+        font-size: 6vw;
+    }
+
+    h2 {
+        font-size: 4vw;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      color: rgba(245, 245, 247, 0.92);
+      text-align:center;
+    }
+    .chatgpt-voice {
+    /* border-left: 2px solid var(--fg); */
+    font-size: 1rem;
+
+    }
+
+    .page {
+        width: 85vw;
+        padding: 24px 0 60px;
+        margin: 0 auto;
+    }
+
+    /* smaller videos on mobile */
+    .video-floater {
+        width: 60vw;
+        max-width: none;
+        min-height: 160px;
+    }
+
+        .hero-image img {
+      width: 100%;
+      max-width: 500vw; /* adjust if you want wider/narrower */
+      height: auto;
+      display: block;
+    }
+
+    .nav-button {
+      bottom: 24px;
+    }
+
+    .button-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 120px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .nav-left {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+    }
+
+    .nav-right {
+      display: none;
+    }
+
+    .nav-button img {
+      height: 34px;
+    }
+
+    .nav-button:hover,
+    .nav-button:focus-visible {
+      transform: translate(-50%, -2px);
+    }
+     .closing-text{
+      font-family: Brutal;
+      font-size: 1.5rem;
+      color: var(--fg);
+    }
+  }
+
+
+
+  </style>
+</head>
+
+<body>
+  <!-- Main body stuff -->
+
+  <!-- Fixed blurred background -->
+  <!-- <div class="bg-layer"></div>-->
+
+    <!-- Background video layer -->
+  <div class="bg-layer">
+    <video id="bg-video" autoplay muted loop playsinline>
+      <source src="/_local_assets/external_pages/Imaginary_paradox/assets/videos/flesh_fluid_3_short.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <!-- Scrollable text layer (only this scrolls) -->
+  <div class="scroll-wrapper">
+    <div class="hero-image">
+      <img src="/_local_assets/external_pages/Imaginary_paradox/assets/Asset 8@4x.png">
+    </div>
+    <div class="page" id="page">
+    </div>
+  </div>
+
+  <div class="button-bar" aria-hidden="true"></div>
+  <a class="nav-button nav-left" href="index2.html" aria-label="Back">
+    <img src="/_local_assets/external_pages/Imaginary_paradox/assets/back_button@4x.png" alt="Back">
+  </a>
+  <a class="nav-button nav-right" href="index2.html" aria-label="Back">
+    <img src="/_local_assets/external_pages/Imaginary_paradox/assets/back_button@4x.png" alt="Back">
+  </a>
+
+
+<script>
+fetch("content.html")
+  .then(r => r.text())
+  .then(html => {
+      document.getElementById("page").innerHTML = html;
+  });
+
+const bgVideo = document.getElementById("bg-video");
+const mobileQuery = window.matchMedia("(max-width: 600px)");
+
+function applyBgFlip() {
+  if (!bgVideo) return;
+  if (mobileQuery.matches) {
+    bgVideo.style.transform = "scaleY(-1) scale(1.12)";
+    bgVideo.style.webkitTransform = "scaleY(-1) scale(1.12)";
+  } else {
+    bgVideo.style.transform = "";
+    bgVideo.style.webkitTransform = "";
+  }
+}
+
+applyBgFlip();
+if (typeof mobileQuery.addEventListener === "function") {
+  mobileQuery.addEventListener("change", applyBgFlip);
+} else {
+  mobileQuery.addListener(applyBgFlip);
+}
+</script>
+
+</body>
+</html>

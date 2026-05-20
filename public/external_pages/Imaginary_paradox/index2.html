@@ -266,7 +266,7 @@
       text-decoration: none;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
       position: fixed;
-      bottom: 18px;
+      bottom: 40px;
       z-index: 4;
     }
 
@@ -283,11 +283,11 @@
     }
 
     .nav-left {
-      left: 18px;
+      left: 40px;
     }
 
     .nav-right {
-      right: 18px;
+      right: 40px;
     }
 
     .manifesto{
@@ -376,7 +376,7 @@
     }
 
     .nav-button {
-      bottom: 12px;
+      bottom: 24px;
     }
 
     .button-bar {
@@ -404,9 +404,31 @@
       height: 34px;
     }
 
+    .intro-nav-left {
+      left: calc(50% - 72px);
+      transform: translateX(-100%);
+    }
+
+    .intro-nav-right {
+      display: inline-flex;
+      left: calc(50% + 72px);
+      right: auto;
+      transform: none;
+    }
+
     .nav-button:hover,
     .nav-button:focus-visible {
       transform: translate(-50%, -2px);
+    }
+
+    .intro-nav-left:hover,
+    .intro-nav-left:focus-visible {
+      transform: translate(-100%, -2px);
+    }
+
+    .intro-nav-right:hover,
+    .intro-nav-right:focus-visible {
+      transform: translateY(-2px);
     }
      .closing-text{
       font-family: Brutal;
@@ -444,16 +466,16 @@
   </div>
 
   <div class="button-bar" aria-hidden="true"></div>
-  <a class="nav-button nav-left" href="floating_videos.html" aria-label="Floating Videos">
-    <img src="/_local_assets/external_pages/Imaginary_paradox/assets/videos_button@4x.png" alt="Floating Videos">
+  <a class="nav-button nav-left intro-nav-left" href="essay.html" aria-label="Read Essay">
+    <img src="/_local_assets/external_pages/Imaginary_paradox/assets/essay_button@4x.png" alt="Read Essay">
   </a>
-  <a class="nav-button nav-right" href="floating_videos.html" aria-label="Floating Videos">
+  <a class="nav-button nav-right intro-nav-right" href="floating_videos.html" aria-label="Floating Videos">
     <img src="/_local_assets/external_pages/Imaginary_paradox/assets/videos_button@4x.png" alt="Floating Videos">
   </a>
 
 
 <script>
-fetch("content.html")
+fetch("intro.html")
   .then(r => r.text())
   .then(html => {
       document.getElementById("page").innerHTML = html;
